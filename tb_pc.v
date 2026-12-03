@@ -6,8 +6,8 @@ module tb_pc;
     reg        rst;
     wire [3:0] pc;
 
-    // Instantiate your pc module
-    pc dut (
+    // Instantiate the program counter
+    program_counter_4b dut (
         .clk   (clk),
         .pc_en (pc_en),
         .rst   (rst),

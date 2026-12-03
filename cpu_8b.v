@@ -30,7 +30,7 @@ module cpu_8b (
     // Sub-Module Instantiations
     // -------------------------------------------------------------------------
     // 1. 4-Bit Program Counter
-    pc u_pc (
+    program_counter_4b u_pc (
         .clk   (clk),
         .pc_en (pc_en),
         .rst   (rst),
