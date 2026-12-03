@@ -1,0 +1,241 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/ModelSim_labs/ALU
+vaccumulator_8b
+Z0 !s110 1796262852
+!i10b 1
+!s100 iRHhkLGmbc`^hJ4z?J;3Z1
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IE62oQ9jdg66cNd[8n4EDT2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dD:/ModelSim_labs/8-bit-CPU
+w1796248181
+8D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v
+FD:/ModelSim_labs/8-bit-CPU/accumulator_8b.v
+!i122 64
+L0 1 12
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z5 !s108 1796262852.000000
+!s107 D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v|
+!i113 1
+Z6 o-work work
+Z7 tCvgOpt 0
+valu
+R0
+!i10b 1
+!s100 8NV]5<:jSVR>nLgEBF]b>3
+R1
+IF6[UMzoFEj4zDii9B7]_j3
+R2
+R3
+w1796251322
+8D:/ModelSim_labs/8-bit-CPU/alu.v
+FD:/ModelSim_labs/8-bit-CPU/alu.v
+!i122 62
+L0 1 31
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/alu.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/alu.v|
+!i113 1
+R6
+R7
+vcpu_8b
+R0
+!i10b 1
+!s100 Y`a;j>f92lZicNWND;]:@3
+R1
+IFLL6=Y[l<2=VX0IgH>d]?2
+R2
+R3
+w1796262055
+8D:/ModelSim_labs/8-bit-CPU/cpu_8b.v
+FD:/ModelSim_labs/8-bit-CPU/cpu_8b.v
+!i122 67
+L0 1 73
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/cpu_8b.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/cpu_8b.v|
+!i113 1
+R6
+R7
+vfinite_state_machine
+R0
+!i10b 1
+!s100 RcKFII7<>YML6A208NU1z3
+R1
+I]I:CdcTV[hXVV_0A=K>hh2
+R2
+R3
+w1796261743
+8D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v
+FD:/ModelSim_labs/8-bit-CPU/finite_state_machine.v
+!i122 65
+L0 1 69
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v|
+!i113 1
+R6
+R7
+vpc
+!s110 1796247702
+!i10b 1
+!s100 Q:3@mRzYd6oYgbPO=Ad@Q1
+R1
+IzO3g<zl@Z6bhU1GoJamS02
+R2
+R3
+w1796247699
+Z8 8D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
+Z9 FD:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
+!i122 0
+Z10 L0 1 13
+R4
+r1
+!s85 0
+31
+!s108 1796247702.000000
+Z11 !s107 D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
+Z12 !s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
+!i113 1
+R6
+R7
+vprog_rom
+R0
+!i10b 1
+!s100 R5G@T1^06>=3HAk<Tk7fB2
+R1
+I=mNPYK2@[bE>89lPEQ7@f3
+R2
+R3
+w1796257261
+8D:/ModelSim_labs/8-bit-CPU/prog_rom.v
+FD:/ModelSim_labs/8-bit-CPU/prog_rom.v
+!i122 66
+L0 1 26
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/prog_rom.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/prog_rom.v|
+!i113 1
+R6
+R7
+vprogram_counter_4b
+R0
+!i10b 1
+!s100 jN4>6n4MXHV@IJn^HTiD>2
+R1
+IMCYMlCU6R]:O>:kVAc<E[1
+R2
+R3
+w1796247758
+R8
+R9
+!i122 63
+R10
+R4
+r1
+!s85 0
+31
+R5
+R11
+R12
+!i113 1
+R6
+R7
+vtb_accumulator_8b
+R0
+!i10b 1
+!s100 YE:@KcKbkcgP_R9Ro<LK<3
+R1
+IjF2=;i4Qz?C<?g=gMTTRN3
+R2
+R3
+w1796249603
+8D:/ModelSim_labs/8-bit-CPU/tb_acc.v
+FD:/ModelSim_labs/8-bit-CPU/tb_acc.v
+!i122 69
+L0 3 56
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/tb_acc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_acc.v|
+!i113 1
+R6
+R7
+vtb_cpu_8b
+R0
+!i10b 1
+!s100 >YcXNlFB[Lc:gl[g07C9S2
+R1
+IQdWODB5Y?g:35?iO4Smb]0
+R2
+R3
+w1796262087
+8D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v
+FD:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v
+!i122 68
+L0 3 39
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v|
+!i113 1
+R6
+R7
+vtb_pc
+R0
+!i10b 1
+!s100 3Y??NJ?K^[]?44@Kl;OPZ1
+R1
+IUUR>lVU63K@8hz50eh^Wl3
+R2
+R3
+w1796249909
+8D:/ModelSim_labs/8-bit-CPU/tb_pc.v
+FD:/ModelSim_labs/8-bit-CPU/tb_pc.v
+!i122 70
+L0 3 51
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/ModelSim_labs/8-bit-CPU/tb_pc.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_pc.v|
+!i113 1
+R6
+R7

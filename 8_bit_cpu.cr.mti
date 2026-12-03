@@ -1,0 +1,64 @@
+D:/ModelSim_labs/8-bit-CPU/cpu_8b.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/cpu_8b.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module cpu_8b
+
+Top level modules:
+	cpu_8b
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/prog_rom.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/prog_rom.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module prog_rom
+
+Top level modules:
+	prog_rom
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module accumulator_8b
+
+Top level modules:
+	accumulator_8b
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module tb_cpu_8b
+
+Top level modules:
+	tb_cpu_8b
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/alu.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/alu.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module alu
+
+Top level modules:
+	alu
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module finite_state_machine
+
+Top level modules:
+	finite_state_machine
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/tb_pc.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/tb_pc.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module tb_pc
+
+Top level modules:
+	tb_pc
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/tb_acc.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/tb_acc.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module tb_accumulator_8b
+
+Top level modules:
+	tb_accumulator_8b
+
+} {} {}} D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v {1 {vlog -work work -stats=none D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module program_counter_4b
+
+Top level modules:
+	program_counter_4b
+
+} {} {}}
