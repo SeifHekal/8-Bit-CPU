@@ -4,14 +4,17 @@ module tb_pc;
     reg        clk;
     reg        pc_en;
     reg        rst;
-    wire [3:0] pc;
+    reg        pc_load;
+    reg  [4:0] target_addr;
+    wire [4:0] pc;
 
-    // Instantiate your pc module
-    pc dut (
-        .clk   (clk),
-        .pc_en (pc_en),
-        .rst   (rst),
-        .pc    (pc)
+    program_counter_5b dut (
+        .clk         (clk),
+        .pc_en       (pc_en),
+        .rst         (rst),
+        .pc_load     (pc_load),
+        .target_addr (target_addr),
+        .pc          (pc)
     );
 
     // 10 ns clock period (100 MHz)
@@ -20,34 +23,42 @@ module tb_pc;
 
     // Print signal changes in Transcript
     initial begin
-        $monitor("Time=%0t ns | rst=%b pc_en=%b | pc=%0d (4'b%b)",
+        $monitor("Time=%0t ns | rst=%b pc_en=%b | pc=%0d (5'b%b)",
                  $time, rst, pc_en, pc, pc);
     end
 
-    // Stimulus
     initial begin
-        // 1. Reset test
-        rst   = 1;
-        pc_en = 0;
-        #12; // Wait past first posedge clk at 5 ns
+        rst         = 1;
+        pc_en       = 0;
+        pc_load     = 0;
+        target_addr = 5'b0;
 
-        // 2. Count up while pc_en = 1
-        rst   = 0;
+        @(posedge clk);
+        #1;
+        if (pc !== 5'd0)
+            $fatal(1, "PC reset failed: pc=%0d", pc);
+
+        rst         = 0;
+        pc_load     = 1;
+        target_addr = 5'd31;
+        @(posedge clk);
+        #1;
+        if (pc !== 5'd31)
+            $fatal(1, "PC target load failed: pc=%0d", pc);
+
+        pc_load = 0;
+        @(posedge clk);
+        #1;
+        if (pc !== 5'd31)
+            $fatal(1, "PC hold failed: pc=%0d", pc);
+
         pc_en = 1;
-        #30; // Captures 3 rising clock edges (15, 25, 35 ns) -> counts 1, 2, 3
+        @(posedge clk);
+        #1;
+        if (pc !== 5'd0)
+            $fatal(1, "PC did not wrap from 31 to 0: pc=%0d", pc);
 
-        // 3. Hold test while pc_en = 0
-        pc_en = 0;
-        #20; // Passes 2 rising clock edges (45, 55 ns) -> stays at 3
-
-        // 4. Resume counting while pc_en = 1
-        pc_en = 1;
-        #10; // Rising clock edge at 65 ns -> increments to 4
-
-        // 5. Synchronous reset override while pc_en = 1
-        rst   = 1;
-        #10; // Rising clock edge at 75 ns -> clears back to 0
-
-        $stop;
+        $display("PASS: PC reset, target load, hold, and wraparound");
+        $finish;
     end
 endmodule

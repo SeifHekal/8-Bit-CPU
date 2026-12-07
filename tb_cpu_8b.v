@@ -1,13 +1,14 @@
 `timescale 1ns / 1ps
 
 module tb_cpu_8b;
+    // Top-level CPU ports (the only signals shown in ModelSim Objects/Wave)
     reg        clk;
     reg        rst;
     wire [7:0] acc_out;
-    wire [3:0] pc_out;
+    wire [4:0] pc_out;
     wire [1:0] state_out;
 
-    // Instantiate the complete 8-bit CPU
+    // Instantiate the Device Under Test (DUT)
     cpu_8b dut (
         .clk       (clk),
         .rst       (rst),
@@ -16,26 +17,112 @@ module tb_cpu_8b;
         .state_out (state_out)
     );
 
-    // 10 ns clock period (rising edges at 5, 15, 25, 35... ns)
+    // 10 ns clock period (rising edges at 5, 15, 25, ... ns)
     initial clk = 0;
     always #5 clk = ~clk;
 
-    // Print signal values simultaneously in Transcript
+    // Task to parse program.asm and load machine code into dut.u_rom.rom
+    task load_assembly_file;
+        input [8*64-1:0] filename;
+        integer        fd;
+        integer        status;
+        integer        addr;
+        integer        source_line;
+        reg [8*16-1:0] mnemonic;
+        reg [8*16-1:0] extra;
+        integer        operand;
+        reg [8*128-1:0] line;
+        begin
+            fd = $fopen(filename, "r");
+            if (fd == 0) begin
+                $fatal(1, "Could not open assembly file %0s", filename);
+            end
+
+            addr = 0;
+            source_line = 0;
+            while (!$feof(fd)) begin
+                status = $fgets(line, fd);
+                if (status != 0) begin
+                    source_line = source_line + 1;
+                    status = $sscanf(line, "%s", mnemonic);
+                    if (status == 1 && mnemonic != "//") begin
+                        if (addr >= 32)
+                            $fatal(1, "Program exceeds 32 instructions at source line %0d", source_line);
+
+                        if (mnemonic == "HALT") begin
+                            status = $sscanf(line, "%s %s", mnemonic, extra);
+                            if (status == 2 && extra != "//")
+                                $fatal(1, "HALT does not take an operand at source line %0d", source_line);
+                            dut.u_rom.rom[addr] = {3'b111, 5'd0};
+                            $display("ROM[%0d] <= HALT", addr);
+                            addr = addr + 1;
+                        end else begin
+                            status = $sscanf(line, "%s %d", mnemonic, operand);
+                            if (status != 2)
+                                $fatal(1, "Expected an integer operand for '%0s' at source line %0d", mnemonic, source_line);
+
+                            case (mnemonic)
+                                "LOAD", "LOADM", "STORE", "JZ": begin
+                                    if (operand < 0 || operand > 31)
+                                        $fatal(1, "Operand %0d for '%0s' is outside 0..31 at source line %0d",
+                                               operand, mnemonic, source_line);
+                                end
+                                "ADD", "SUB", "MUL", "ADDM", "SUBM", "MULM": begin
+                                    if (operand < 0 || operand > 15)
+                                        $fatal(1, "Operand %0d for '%0s' is outside 0..15 at source line %0d",
+                                               operand, mnemonic, source_line);
+                                end
+                                default:
+                                    $fatal(1, "Unknown instruction '%0s' at source line %0d", mnemonic, source_line);
+                            endcase
+
+                            case (mnemonic)
+                                "LOAD":  dut.u_rom.rom[addr] = {3'b000, operand[4:0]};
+                                "ADD":   dut.u_rom.rom[addr] = {3'b001, 1'b0, operand[3:0]};
+                                "SUB":   dut.u_rom.rom[addr] = {3'b010, 1'b0, operand[3:0]};
+                                "MUL":   dut.u_rom.rom[addr] = {3'b011, 1'b0, operand[3:0]};
+                                "LOADM": dut.u_rom.rom[addr] = {3'b100, operand[4:0]};
+                                "STORE": dut.u_rom.rom[addr] = {3'b101, operand[4:0]};
+                                "JZ":    dut.u_rom.rom[addr] = {3'b110, operand[4:0]};
+                                "ADDM":  dut.u_rom.rom[addr] = {3'b001, 1'b1, operand[3:0]};
+                                "SUBM":  dut.u_rom.rom[addr] = {3'b010, 1'b1, operand[3:0]};
+                                "MULM":  dut.u_rom.rom[addr] = {3'b011, 1'b1, operand[3:0]};
+                            endcase
+                            $display("ROM[%0d] <= %0s %0d (8'b%b)", addr, mnemonic, operand, dut.u_rom.rom[addr]);
+                            addr = addr + 1;
+                        end
+                    end
+                end
+            end
+            $fclose(fd);
+        end
+    endtask
+
+    // Live Transcript monitor
     initial begin
-        $monitor("Time=%0t ns | rst=%b | state=%b | pc=%0d | acc_out=%0d",
-                 $time, rst, state_out, pc_out, acc_out);
+        $monitor("Time=%0t ns | state=%b | pc=%0d | acc=%0d | Z=%b | pc_load=%b ram_ew=%b mem_mode=%b",
+                 $time, state_out, pc_out, acc_out, dut.zero_flag, dut.pc_load, dut.ram_ew, dut.mem_mode);
     end
 
-    // Stimulus
+    // Main simulation sequence
     initial begin
-        // 1. Apply synchronous reset for the first clock edge (5 ns)
         rst = 1;
-        #12;
+        #1; // Wait 1 ns so prog_rom's t=0 initial HALT pre-fill completes first
+        load_assembly_file("program.asm");
 
-        // 2. Release reset at 12 ns and run all 5 instructions + HALT
-        rst = 0;
-        #130; // Runs through 145 ns (ample time to reach and hold S_HALT)
+        #11;      // Hold reset across the first rising clock edge (5 ns)
+        rst = 0;  // Release reset to start executing program.asm
 
-        $stop;
+        #1500; // Timeout window for the demo program.
+        if (state_out !== 2'b10)
+            $fatal(1, "CPU did not halt before timeout; state=%b pc=%0d", state_out, pc_out);
+        if (acc_out !== 8'd120 ||
+            dut.u_ram.mem[0] !== 8'd0 ||
+            dut.u_ram.mem[1] !== 8'd120)
+            $fatal(1, "Unexpected result: acc=%0d RAM[0]=%0d RAM[1]=%0d",
+                 acc_out, dut.u_ram.mem[0], dut.u_ram.mem[1]);
+        $display("PASS: acc_out=%0d RAM[0]=%0d RAM[1]=%0d",
+                 acc_out, dut.u_ram.mem[0], dut.u_ram.mem[1]);
+        $finish;
     end
 endmodule
