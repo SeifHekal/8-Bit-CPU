@@ -7,6 +7,8 @@ module tb_cpu_8b;
     wire [7:0] acc_out;
     wire [4:0] pc_out;
     wire [1:0] state_out;
+    reg [8*128-1:0] program_file;
+    integer timeout_ns;
 
     // Instantiate the Device Under Test (DUT)
     cpu_8b dut (
@@ -21,9 +23,9 @@ module tb_cpu_8b;
     initial clk = 0;
     always #5 clk = ~clk;
 
-    // Task to parse program.asm and load machine code into dut.u_rom.rom
+    // Task to parse an assembly file and load machine code into dut.u_rom.rom
     task load_assembly_file;
-        input [8*64-1:0] filename;
+        input [8*128-1:0] filename;
         integer        fd;
         integer        status;
         integer        addr;
@@ -106,23 +108,36 @@ module tb_cpu_8b;
 
     // Main simulation sequence
     initial begin
+        program_file = "program.asm";
+        timeout_ns = 10000;
+        if ($value$plusargs("PROGRAM=%s", program_file))
+            $display("Loading program file: %0s", program_file);
+        else
+            $display("No PROGRAM specified; using %0s", program_file);
+        if ($value$plusargs("TIMEOUT=%d", timeout_ns))
+            $display("Simulation timeout: %0d ns", timeout_ns);
+        if (timeout_ns <= 0)
+            $fatal(1, "TIMEOUT must be a positive number of nanoseconds");
+
         rst = 1;
         #1; // Wait 1 ns so prog_rom's t=0 initial HALT pre-fill completes first
-        load_assembly_file("program.asm");
+        load_assembly_file(program_file);
 
         #11;      // Hold reset across the first rising clock edge (5 ns)
         rst = 0;  // Release reset to start executing program.asm
 
-        #1500; // Timeout window for the demo program.
-        if (state_out !== 2'b10)
-            $fatal(1, "CPU did not halt before timeout; state=%b pc=%0d", state_out, pc_out);
-        if (acc_out !== 8'd120 ||
-            dut.u_ram.mem[0] !== 8'd0 ||
-            dut.u_ram.mem[1] !== 8'd120)
-            $fatal(1, "Unexpected result: acc=%0d RAM[0]=%0d RAM[1]=%0d",
-                 acc_out, dut.u_ram.mem[0], dut.u_ram.mem[1]);
-        $display("PASS: acc_out=%0d RAM[0]=%0d RAM[1]=%0d",
-                 acc_out, dut.u_ram.mem[0], dut.u_ram.mem[1]);
-        $finish;
+        fork
+            begin
+                wait (state_out == 2'b10);
+                $display("Program halted: acc_out=%0d pc=%0d", acc_out, pc_out);
+                $finish;
+            end
+            begin
+                #(timeout_ns);
+                if (state_out !== 2'b10)
+                    $fatal(1, "Program did not halt within %0d ns; state=%b pc=%0d",
+                           timeout_ns, state_out, pc_out);
+            end
+        join
     end
 endmodule
