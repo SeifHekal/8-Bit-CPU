@@ -1,3 +1,6 @@
+// @EXPECT acc 120
+// @EXPECT ram 0 0
+// @EXPECT ram 1 120
 // Address 1 is for the sum; Address 0 is for the counter.
 LOAD  1       // Initialize the accumulator with 1.
 STORE 1       // RAM[1] = 1 (the running sum).

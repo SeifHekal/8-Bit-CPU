@@ -1,6 +1,7 @@
 module finite_state_machine (
     input  wire       clk,
     input  wire       rst,
+    input  wire       clk_en,
     input  wire [2:0] opcode,
     input  wire       zero_flag,
     output reg        acc_en,
@@ -21,7 +22,7 @@ module finite_state_machine (
     always @(posedge clk) begin
         if (rst)
             current_state <= S_FETCH;
-        else
+        else if (clk_en)
             current_state <= next_state;
     end
 

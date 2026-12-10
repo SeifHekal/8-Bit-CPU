@@ -1,3 +1,5 @@
+// @EXPECT acc 255
+// @EXPECT ram 31 255
 // Reach the maximum unsigned 8-bit value using supported operations.
 // Calculation: 15 * 15 + 15 + 15 = 255.
 LOAD 15       // ACC = 15.

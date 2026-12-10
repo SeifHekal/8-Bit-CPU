@@ -1,0 +1,35 @@
+// @EXPECT acc 7
+// @EXPECT ram 10 7
+// Test end-to-end PC wraparound from address 31 to address 0.
+JZ    30
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+HALT
+LOAD  7
+STORE 10

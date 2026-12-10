@@ -1,0 +1,6 @@
+work/
+fpga/build/
+*.bak
+*.wlf
+transcript
+modelsim.ini

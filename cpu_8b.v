@@ -1,9 +1,14 @@
-module cpu_8b (
+module cpu_8b #(
+    parameter INIT_FILE = ""
+) (
     input  wire       clk,       // System clock
     input  wire       rst,       // Synchronous reset
+    input  wire       clk_en,    // Clock enable (single-cycle / stepped execution)
     output wire [7:0] acc_out,   // Current Accumulator value
     output wire [4:0] pc_out,    // Current Program Counter address
-    output wire [1:0] state_out  // Current FSM state (00=FETCH, 01=EXEC, 10=HALT)
+    output wire [1:0] state_out, // Current FSM state (00=FETCH, 01=EXEC, 10=HALT)
+    input  wire [4:0] dbg_ram_addr, // Optional debug read address for Data RAM
+    output wire [7:0] dbg_ram_data  // Optional debug read data from Data RAM
 );
 
     // -------------------------------------------------------------------------
@@ -49,23 +54,26 @@ module cpu_8b (
     // 1. 5-Bit Program Counter
     program_counter_5b u_pc (
         .clk         (clk),
-        .pc_en       (pc_en),
+        .pc_en       (pc_en & clk_en),
         .rst         (rst),
         .pc          (pc_out),
-        .pc_load     (pc_load),
+        .pc_load     (pc_load & clk_en),
         .target_addr (imm)
     );
 
     // 2. 32x8-Bit Program ROM
-    prog_rom u_rom (
+    prog_rom #(
+        .INIT_FILE (INIT_FILE)
+    ) u_rom (
         .address     (pc_out),
         .instruction (instr)
     );
 
-    // 3. Moore Control FSM
+    // 3. Mealy Control FSM
     finite_state_machine u_fsm (
         .clk           (clk),
         .rst           (rst),
+        .clk_en        (clk_en),
         .opcode        (opcode),
         .acc_en        (acc_en),
         .pc_en         (pc_en),
@@ -86,18 +94,20 @@ module cpu_8b (
     // 5. 8-Bit Accumulator Register
     accumulator_8b u_acc (
         .clk     (clk),
-        .acc_en  (acc_en),
+        .acc_en  (acc_en & clk_en),
         .rst     (rst),
         .acc_in  (acc_next),
         .acc_out (acc_out)
     );
 
     data_ram u_ram (
-        .clk     (clk),
-        .addr    (ram_addr),
-        .ram_ew  (ram_ew),
-        .data_in (acc_out),
-        .data_out(ram_data_out)
+        .clk          (clk),
+        .addr         (ram_addr),
+        .ram_ew       (ram_ew & clk_en),
+        .data_in      (acc_out),
+        .data_out     (ram_data_out),
+        .dbg_addr     (dbg_ram_addr),
+        .dbg_data_out (dbg_ram_data)
     );
 
 endmodule

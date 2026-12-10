@@ -10,120 +10,137 @@ z2
 cModel Technology
 dD:/ModelSim_labs/ALU
 vaccumulator_8b
-Z0 !s110 1796545129
+Z0 !s110 1796767551
 !i10b 1
 !s100 0TI3G:CE1`PzUFmUjhaTB0
 Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
-Ib7`7PKUiII8hnZL_5W>G?2
+IPoPLg;iL1P_UW_A;`eW]d3
 Z2 VDg1SIo80bB@j0V0VzS_@n1
-Z3 dD:/ModelSim_labs/8-bit-CPU
-Z4 w1796514457
-8D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v
-FD:/ModelSim_labs/8-bit-CPU/accumulator_8b.v
-!i122 256
+Z3 dD:/ModelSim_labs/8-bit-CPU/8-Bit CPU
+w1796514457
+8accumulator_8b.v
+Faccumulator_8b.v
+!i122 268
 L0 1 14
-Z5 OV;L;2020.1;71
+Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z6 !s108 1796545129.000000
-!s107 D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/accumulator_8b.v|
+Z5 !s108 1796767551.000000
+!s107 tb_pynq_z2_top.v|tb_cpu_8b.v|tb_data_ram.v|tb_fsm.v|tb_alu.v|tb_pc.v|tb_accumulator_8b.v|fpga/pynq_z2_top.v|fpga/btn_debounce.v|prog_rom.v|program_counter_5b.v|finite_state_machine.v|data_ram.v|cpu_8b.v|alu.v|accumulator_8b.v|
+Z6 !s90 accumulator_8b.v|alu.v|cpu_8b.v|data_ram.v|finite_state_machine.v|program_counter_5b.v|prog_rom.v|fpga/btn_debounce.v|fpga/pynq_z2_top.v|tb_accumulator_8b.v|tb_pc.v|tb_alu.v|tb_fsm.v|tb_data_ram.v|tb_cpu_8b.v|tb_pynq_z2_top.v|
 !i113 1
-Z7 o-work work
-Z8 tCvgOpt 0
+Z7 tCvgOpt 0
 valu
 R0
 !i10b 1
 !s100 =1b?VX7eKhJ5^0HAnY^XX2
 R1
-IfElYco2MM`8jXGB9_O:@J1
+IO<iSJKi>YV`azYSRijEC70
 R2
 R3
-Z9 w1796514420
-8D:/ModelSim_labs/8-bit-CPU/alu.v
-FD:/ModelSim_labs/8-bit-CPU/alu.v
-!i122 254
+Z8 w1796514420
+8alu.v
+Falu.v
+!i122 268
 L0 1 32
-R5
-r1
-!s85 0
-31
-R6
-!s107 D:/ModelSim_labs/8-bit-CPU/alu.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/alu.v|
-!i113 1
-R7
-R8
-vcpu_8b
-Z10 !s110 1796545130
-!i10b 1
-!s100 K]`:Cc<g4Nm=bTjNMZ;B<0
-R1
-IKge4OZWif1fl3=>l;kT2F0
-R2
-R3
-w1796514573
-8D:/ModelSim_labs/8-bit-CPU/cpu_8b.v
-FD:/ModelSim_labs/8-bit-CPU/cpu_8b.v
-!i122 259
-L0 1 103
-R5
-r1
-!s85 0
-31
-Z11 !s108 1796545130.000000
-!s107 D:/ModelSim_labs/8-bit-CPU/cpu_8b.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/cpu_8b.v|
-!i113 1
-R7
-R8
-vdata_ram
-R10
-!i10b 1
-!s100 AQzaD98=c7Bdiz`JaQdJ<2
-R1
-I:NgGSzU>aKd0M@eDE=zL90
-R2
-R3
 R4
-8D:/ModelSim_labs/8-bit-CPU/data_ram.v
-FD:/ModelSim_labs/8-bit-CPU/data_ram.v
-!i122 263
-Z12 L0 1 17
-R5
 r1
 !s85 0
 31
-R11
-!s107 D:/ModelSim_labs/8-bit-CPU/data_ram.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/data_ram.v|
+R5
+Z9 !s107 tb_pynq_z2_top.v|tb_cpu_8b.v|tb_data_ram.v|tb_fsm.v|tb_alu.v|tb_pc.v|tb_accumulator_8b.v|fpga/pynq_z2_top.v|fpga/btn_debounce.v|prog_rom.v|program_counter_5b.v|finite_state_machine.v|data_ram.v|cpu_8b.v|alu.v|accumulator_8b.v|
+R6
 !i113 1
 R7
-R8
+vbtn_debounce
+R0
+!i10b 1
+!s100 U;i4e69Lh6^P0o>oL[bhh3
+R1
+I]V=X?jlRSaGfdSQ4eHPXP1
+R2
+R3
+Z10 w1796672370
+8fpga/btn_debounce.v
+Ffpga/btn_debounce.v
+!i122 268
+L0 1 37
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+vcpu_8b
+R0
+!i10b 1
+!s100 00jnK7YzI9gCXO:FS:B<j2
+R1
+I;Ah`;dE9NEDRBMS1m418W0
+R2
+R3
+Z11 w1796767511
+8cpu_8b.v
+Fcpu_8b.v
+!i122 268
+L0 1 113
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+vdata_ram
+R0
+!i10b 1
+!s100 U8_o<Vb@A<D6[9XY]JE@40
+R1
+Im9>E>R=NOKZ7[bZ4gh0_g2
+R2
+R3
+R11
+8data_ram.v
+Fdata_ram.v
+!i122 268
+L0 1 26
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
 vfinite_state_machine
 R0
 !i10b 1
-!s100 2F5hEo]YE;TRfKTVVbAc12
+!s100 g90dVc=<95<?O8m[<k3[g1
 R1
-I@ZW5Df75`hW<fENVLiH0@1
+IS7Y5?o2b;83KXC;>m:b`91
 R2
 R3
-w1796514449
-8D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v
-FD:/ModelSim_labs/8-bit-CPU/finite_state_machine.v
-!i122 257
-L0 1 65
-R5
+Z12 w1796672345
+8finite_state_machine.v
+Ffinite_state_machine.v
+!i122 268
+L0 1 66
+R4
 r1
 !s85 0
 31
+R5
+R9
 R6
-!s107 D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/finite_state_machine.v|
 !i113 1
 R7
-R8
 vpc
 !s110 1796247702
 !i10b 1
@@ -131,45 +148,44 @@ vpc
 R1
 IzO3g<zl@Z6bhU1GoJamS02
 R2
-R3
+Z13 dD:/ModelSim_labs/8-bit-CPU
 w1796247699
-Z13 8D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
-Z14 FD:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
+Z14 8D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
+Z15 FD:/ModelSim_labs/8-bit-CPU/program_counter_4b.v
 !i122 0
 L0 1 13
-R5
+R4
 r1
 !s85 0
 31
 !s108 1796247702.000000
-Z15 !s107 D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
-Z16 !s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
+Z16 !s107 D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
+Z17 !s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/program_counter_4b.v|
 !i113 1
+Z18 o-work work
 R7
-R8
 vprog_rom
 R0
 !i10b 1
-!s100 i^XFD8:zQf20F1Om^1<mJ2
+!s100 ;6F1JOKN<]fW4nBknTPNB2
 R1
-I7V5C1i4GI<_h]z9CjM:k93
+IKIzn5PHfc]I53Y[bkS6L_1
 R2
 R3
-R9
-8D:/ModelSim_labs/8-bit-CPU/prog_rom.v
-FD:/ModelSim_labs/8-bit-CPU/prog_rom.v
-!i122 258
-L0 1 15
-R5
+R12
+8prog_rom.v
+Fprog_rom.v
+!i122 268
+L0 1 19
+R4
 r1
 !s85 0
 31
+R5
+R9
 R6
-!s107 D:/ModelSim_labs/8-bit-CPU/prog_rom.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/prog_rom.v|
 !i113 1
 R7
-R8
 vprogram_counter_4b
 !s110 1796513934
 !i10b 1
@@ -177,111 +193,217 @@ vprogram_counter_4b
 R1
 Igj=^A[7_g^fD`Khe:NWCh0
 R2
-R3
-w1796513386
 R13
+w1796513386
 R14
+R15
 !i122 183
 L0 1 22
-R5
+R4
 r1
 !s85 0
 31
 !s108 1796513934.000000
-R15
 R16
+R17
 !i113 1
+R18
 R7
-R8
 vprogram_counter_5b
 R0
 !i10b 1
 !s100 ]CdcBT[cQ64l:Wdz^RoKF1
 R1
-IYYMoJEcOfdzA;LJGIVBnP0
+IG0cS55DY]SJC98eb?feh42
 R2
 R3
-R9
-8D:/ModelSim_labs/8-bit-CPU/program_counter_5b.v
-FD:/ModelSim_labs/8-bit-CPU/program_counter_5b.v
-!i122 255
-R12
-R5
+R8
+8program_counter_5b.v
+Fprogram_counter_5b.v
+!i122 268
+L0 1 17
+R4
 r1
 !s85 0
 31
+R5
+R9
 R6
-!s107 D:/ModelSim_labs/8-bit-CPU/program_counter_5b.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/program_counter_5b.v|
 !i113 1
 R7
-R8
+vpynq_z2_top
+R0
+!i10b 1
+!s100 MYozAV3:L_9?dT>lMdC_G3
+R1
+IQgj2164o^J2^0n5GnXCWQ1
+R2
+R3
+w1796767520
+8fpga/pynq_z2_top.v
+Ffpga/pynq_z2_top.v
+!i122 268
+L0 1 142
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
 vtb_accumulator_8b
-R10
+R0
 !i10b 1
 !s100 nEMa3GaMh2A1WJ^C=[JDS2
 R1
-I@Rn2YzlHE?9;^n`8mIgP>0
+IidIKE3]RG<@c8:HIKhYmf0
 R2
 R3
 w1796515742
-8D:/ModelSim_labs/8-bit-CPU/tb_accumulator_8b.v
-FD:/ModelSim_labs/8-bit-CPU/tb_accumulator_8b.v
-!i122 261
+8tb_accumulator_8b.v
+Ftb_accumulator_8b.v
+!i122 268
 L0 3 67
-R5
+R4
 r1
 !s85 0
 31
-R11
-!s107 D:/ModelSim_labs/8-bit-CPU/tb_accumulator_8b.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_accumulator_8b.v|
+R5
+R9
+R6
 !i113 1
 R7
-R8
-vtb_cpu_8b
-R10
+vtb_alu
+R0
 !i10b 1
-!s100 g<3VDQQzA1j`HYcCLff;;1
+!s100 g^ZZNdl::]H[o3T0>g;0l0
 R1
-Ig_:<335lDSom0YQ9X77YK3
+I5Z_L]<b1C::8Gi>9397e61
 R2
 R3
-w1796544509
-8D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v
-FD:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v
-!i122 260
-L0 3 141
-R5
+w1796670944
+8tb_alu.v
+Ftb_alu.v
+!i122 268
+L0 3 52
+R4
 r1
 !s85 0
 31
-R11
-!s107 D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_cpu_8b.v|
+R5
+R9
+R6
 !i113 1
 R7
-R8
-vtb_pc
+vtb_cpu_8b
+R0
+!i10b 1
+!s100 TMb7ALNg=PgU69Rh9<YK<1
+R1
+IiC5k?MoQj4V^4c76hoD`M1
+R2
+R3
+R11
+8tb_cpu_8b.v
+Ftb_cpu_8b.v
+!i122 268
+L0 3 344
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+vtb_data_ram
+R0
+!i10b 1
+!s100 bTl3MQnS@_dhXa_UH[YbR1
+R1
+I97i6eb@k:b;K6Sl@:<z7H2
+R2
+R3
+R11
+8tb_data_ram.v
+Ftb_data_ram.v
+!i122 268
+L0 3 90
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+vtb_fsm
+R0
+!i10b 1
+!s100 jb9GMFh7jC>f<k:UaF[Z^1
+R1
+IHF?kAR8M1zBaYI;N:Xh2D0
+R2
+R3
 R10
+8tb_fsm.v
+Ftb_fsm.v
+!i122 268
+L0 3 123
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7
+vtb_pc
+R0
 !i10b 1
 !s100 SEIVFiAE[J[C2Wmh[Io>02
 R1
-InO@aG?<5OU3=6BG[Gz75^2
+IPPToVWE]lTnMoCRiDBdDX3
 R2
 R3
 w1796515738
-8D:/ModelSim_labs/8-bit-CPU/tb_pc.v
-FD:/ModelSim_labs/8-bit-CPU/tb_pc.v
-!i122 262
+8tb_pc.v
+Ftb_pc.v
+!i122 268
 L0 3 62
-R5
+R4
 r1
 !s85 0
 31
-R11
-!s107 D:/ModelSim_labs/8-bit-CPU/tb_pc.v|
-!s90 -reportprogress|300|-work|work|-stats=none|D:/ModelSim_labs/8-bit-CPU/tb_pc.v|
+R5
+R9
+R6
 !i113 1
 R7
-R8
+vtb_pynq_z2_top
+R0
+!i10b 1
+!s100 M:<P??TET9HKcdS>JZmlY1
+R1
+IO3TMYU5ani2KdV[Pz;iUm1
+R2
+R3
+w1796672400
+8tb_pynq_z2_top.v
+Ftb_pynq_z2_top.v
+!i122 268
+L0 3 105
+R4
+r1
+!s85 0
+31
+R5
+R9
+R6
+!i113 1
+R7

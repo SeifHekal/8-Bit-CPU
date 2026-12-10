@@ -1,3 +1,6 @@
+// @EXPECT acc 120
+// @EXPECT ram 0 0
+// @EXPECT ram 1 120
 // Demonstrate taken and not-taken JZ branches.
 // The first JZ skips addresses 2-5; the second falls through to MUL.
 // Result: ACC=120, RAM[0]=0, RAM[1]=120.

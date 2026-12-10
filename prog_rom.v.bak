@@ -1,3 +1,0 @@
-module prog_rom(
-input wire [3:0]address,
-output reg [7:0]instruction
