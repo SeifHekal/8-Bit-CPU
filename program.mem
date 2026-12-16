@@ -1,32 +1,35 @@
-01
-A1
-05
-A0
-80
-CE
-81
-70
-A1
-80
-41
-A0
-00
-C4
-81
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
-E0
+// 5! factorial program ROM image; each entry is one 8-bit instruction.
+// Format: HEX // [address] binary machine code | assembly meaning
+// The unused addresses contain HALT so execution stops safely.
+01 // [00] 00000001 | LOAD 1: ACC = 1 (initial product)
+A1 // [01] 10100001 | STORE 1: RAM[1] = ACC (running product)
+05 // [02] 00000101 | LOAD 5: ACC = 5 (factorial input)
+A0 // [03] 10100000 | STORE 0: RAM[0] = ACC (loop counter)
+80 // [04] 10000000 | LOADM 0: ACC = RAM[0] (loop start)
+CE // [05] 11001110 | JZ 14: if ACC is zero, jump to address 14
+81 // [06] 10000001 | LOADM 1: ACC = RAM[1] (running product)
+70 // [07] 01110000 | MULM 0: ACC = ACC * RAM[0]
+A1 // [08] 10100001 | STORE 1: RAM[1] = ACC (save product)
+80 // [09] 10000000 | LOADM 0: ACC = RAM[0] (reload counter)
+41 // [10] 01000001 | SUB 1: ACC = ACC - 1
+A0 // [11] 10100000 | STORE 0: RAM[0] = ACC (decrement counter)
+00 // [12] 00000000 | LOAD 0: ACC = 0 (set zero flag)
+C4 // [13] 11000100 | JZ 4: jump back to loop start
+81 // [14] 10000001 | LOADM 1: ACC = RAM[1] (load final result)
+E0 // [15] 11100000 | HALT: stop with ACC = 120
+E0 // [16] 11100000 | HALT: unused ROM entry
+E0 // [17] 11100000 | HALT: unused ROM entry
+E0 // [18] 11100000 | HALT: unused ROM entry
+E0 // [19] 11100000 | HALT: unused ROM entry
+E0 // [20] 11100000 | HALT: unused ROM entry
+E0 // [21] 11100000 | HALT: unused ROM entry
+E0 // [22] 11100000 | HALT: unused ROM entry
+E0 // [23] 11100000 | HALT: unused ROM entry
+E0 // [24] 11100000 | HALT: unused ROM entry
+E0 // [25] 11100000 | HALT: unused ROM entry
+E0 // [26] 11100000 | HALT: unused ROM entry
+E0 // [27] 11100000 | HALT: unused ROM entry
+E0 // [28] 11100000 | HALT: unused ROM entry
+E0 // [29] 11100000 | HALT: unused ROM entry
+E0 // [30] 11100000 | HALT: unused ROM entry
+E0 // [31] 11100000 | HALT: unused ROM entry
