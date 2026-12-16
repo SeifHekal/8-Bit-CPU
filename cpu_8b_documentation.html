@@ -647,6 +647,70 @@
   .kw { color: #93c5fd; font-weight: 600; }
   .num { color: #fbbf24; }
   .cmt { color: #64748b; font-style: italic; }
+  .lbl { color: #34d399; font-weight: 700; }
+
+  /* Assembly Program Library Tabs & Metadata */
+  .asm-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .asm-expect-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .asm-badge {
+    font-family: var(--mono);
+    font-size: 11.2px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(5, 150, 105, 0.28);
+  }
+  .asm-badge.info {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(37, 99, 235, 0.28);
+  }
+  .code-head-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .load-sim-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .load-sim-btn:hover { background: #1d4ed8; }
+  .asm-tab-btn {
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-alt);
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 12.2px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .asm-tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .asm-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .asm-tab-panel { display: none; }
+  .asm-tab-panel.active { display: block; }
 
   /* FSM Explorer */
   .fsm-btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
@@ -725,7 +789,7 @@
     <ul class="nav-list">
       <li><a href="#wiring"><span class="nav-dot"></span>Top-Level Wire Matrix</a></li>
       <li><a href="#modules"><span class="nav-dot"></span>All 8 Verilog Files</a></li>
-      <li><a href="#verification"><span class="nav-dot"></span>program.asm &amp; ModelSim</a></li>
+      <li><a href="#verification"><span class="nav-dot"></span>Assembly Programs &amp; ModelSim</a></li>
     </ul>
   </div>
 
@@ -790,10 +854,18 @@
     <div class="sim-toolbar">
       <label style="font-size:12.5px;font-weight:600;color:var(--text-muted);">Program:</label>
       <select class="select-input" id="presetSelect">
-        <option value="factorial">Dynamic Factorial Loop: 5! = 120 (MULM + JZ)</option>
-        <option value="mixed_math">Immediate + Memory Math = 52 (ADDM / SUB / MULM)</option>
-        <option value="mul_loop">Loop Multiply: 4 × 3 = 12 (ADD + RAM + JZ)</option>
-        <option value="countdown">Countdown Loop: 5 → 0 (SUB + JZ)</option>
+        <optgroup label="Repository Assembly Programs (.asm)">
+          <option value="factorial">program.asm — 5! Factorial Loop (ACC = 120)</option>
+          <option value="demo_alu">program_demo_alu.asm — ALU Max-Value 255 &amp; RAM[31]</option>
+          <option value="demo_jz">program_demo_jz.asm — Taken &amp; Not-Taken JZ Demo (ACC = 120)</option>
+          <option value="test_mem_arith_wrap">tests/test_mem_arith_wrap.asm — Memory ALU, Wrap &amp; Label (ACC = 44)</option>
+          <option value="test_pc_wrap">tests/test_pc_wrap.asm — 5-Bit PC Wraparound 31 → 0 (ACC = 7)</option>
+        </optgroup>
+        <optgroup label="Additional Built-In Demos">
+          <option value="mixed_math">Immediate + Memory Math = 52 (ADDM / SUB / MULM)</option>
+          <option value="mul_loop">Loop Multiply: 4 × 3 = 12 (ADD + RAM + JZ)</option>
+          <option value="countdown">Countdown Loop: 5 → 0 (SUB + JZ)</option>
+        </optgroup>
       </select>
       <button class="btn primary" id="btnStep" type="button">&#9654; Step Clock</button>
       <button class="btn success" id="btnRun" type="button">&#9654;&#9654; Auto Run</button>
@@ -1044,7 +1116,7 @@
             </div>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-            Write up to 16 lines using <code>LOAD</code>, <code>ADD</code>, <code>ADDM</code>, <code>SUB</code>, <code>SUBM</code>, <code>MUL</code>, <code>MULM</code>, <code>LOADM</code>, <code>STORE</code>, <code>JZ</code>, or <code>HALT</code> (one per line, no inline comments for ModelSim <code>$fscanf</code>).
+            Write up to 32 instructions using <code>LOAD</code>, <code>ADD</code>, <code>ADDM</code>, <code>SUB</code>, <code>SUBM</code>, <code>MUL</code>, <code>MULM</code>, <code>LOADM</code>, <code>STORE</code>, <code>JZ</code>, or <code>HALT</code>. Supports <code>//</code> comments and symbolic labels (e.g. <code>DONE:</code>) matching <code>tools/assemble.py</code> and <code>tb_cpu_8b.v</code>.
           </p>
           <textarea id="asmTextarea" class="asm-textarea" spellcheck="false"></textarea>
           <div id="asmErr" style="font-size:12px;color:var(--rose);margin-top:6px;font-family:var(--mono);"></div>
@@ -1062,7 +1134,7 @@
             <div class="reg-box" id="boxPc">
               <div class="reg-lbl">pc_out</div>
               <div class="reg-val" id="valPc">0</div>
-              <div class="reg-bin" id="binPc">4'b0000</div>
+              <div class="reg-bin" id="binPc">5'b00000</div>
             </div>
             <div class="reg-box" id="boxAcc">
               <div class="reg-lbl">acc_out</div>
@@ -1086,7 +1158,7 @@
 
         <div class="insp-section">
           <div class="insp-title">
-            <span>Program ROM (<code>u_rom</code> · 16×8)</span>
+            <span>Program ROM (<code>u_rom</code> · 32×8)</span>
             <span style="font-size:10.5px;">Active PC highlighted</span>
           </div>
           <div class="rom-list" id="romList"></div>
@@ -1983,55 +2055,315 @@ endmodule</pre>
 
   <!-- SECTION 7: MODELSIM & program.asm WORKFLOW -->
   <section id="verification">
-    <h2 class="section-title"><span class="sec-num">06</span> External <code>program.asm</code> Workflow &amp; ModelSim Verification</h2>
+    <h2 class="section-title"><span class="sec-num">06</span> Assembly Program Library &amp; ModelSim Verification</h2>
     <p class="section-desc">
-      Test any new assembly program in ModelSim without touching or recompiling your Verilog modules.
+      Browse all 5 commented repository assembly programs (<code>.asm</code>) — including the demo workloads and regression tests — load any of them straight into the live simulator above, or run them in ModelSim without recompiling Verilog.
     </p>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="font-size:16px;margin-bottom:8px;">Repository Assembly Program Files (<code>.asm</code>)</h3>
+      <p style="font-size:13.3px;color:var(--text-muted);margin-bottom:14px;">
+        Each file includes <code>// @EXPECT</code> self-checking directives used by <code>tb_cpu_8b.v</code> and <code>run_tests.ps1</code>, plus line-by-line address and datapath comments. Click <strong>Load in Simulator</strong> to step through any program interactively.
+      </p>
+
+      <div class="tabs" id="asmTabs">
+        <button class="asm-tab-btn active" type="button" data-asm-tab="asm-panel-factorial">program.asm</button>
+        <button class="asm-tab-btn" type="button" data-asm-tab="asm-panel-alu">program_demo_alu.asm</button>
+        <button class="asm-tab-btn" type="button" data-asm-tab="asm-panel-jz">program_demo_jz.asm</button>
+        <button class="asm-tab-btn" type="button" data-asm-tab="asm-panel-memwrap">tests/test_mem_arith_wrap.asm</button>
+        <button class="asm-tab-btn" type="button" data-asm-tab="asm-panel-pcwrap">tests/test_pc_wrap.asm</button>
+      </div>
+
+      <!-- 1. program.asm -->
+      <div class="asm-tab-panel active" id="asm-panel-factorial">
+        <div class="asm-meta-row">
+          <div class="asm-expect-strip">
+            <span class="asm-badge info">16 instructions · [00..15]</span>
+            <span class="asm-badge">ACC = 120</span>
+            <span class="asm-badge">RAM[0] = 0</span>
+            <span class="asm-badge">RAM[1] = 120</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Computes 5! = 120 using a <code>MULM</code> + <code>JZ</code> loop</span>
+        </div>
+        <div class="code-block" style="margin-top:0;">
+          <div class="code-head">
+            <span>program.asm — 5! Factorial Loop</span>
+            <div class="code-head-actions">
+              <button class="load-sim-btn" type="button" data-load-preset="factorial">&#9654; Load in Simulator</button>
+              <button class="copy-btn" type="button" data-copy="asm-src-factorial">Copy .asm</button>
+            </div>
+          </div>
+          <pre id="asm-src-factorial">// @EXPECT acc 120
+// @EXPECT ram 0 0
+// @EXPECT ram 1 120
+// ============================================================================
+// Program: 5! Factorial Loop (program.asm)
+// Computes 5! = 5 * 4 * 3 * 2 * 1 = 120 using memory-mode multiplication.
+// Memory map:
+//   RAM[0] = loop counter (starts at 5, decrements to 0)
+//   RAM[1] = running product (starts at 1, ends at 120)
+// ============================================================================
+
+LOAD  1       // [00] ACC = 1 (initial product)
+STORE 1       // [01] RAM[1] = 1 (running product)
+LOAD  5       // [02] ACC = 5 (factorial input N = 5)
+STORE 0       // [03] RAM[0] = 5 (loop counter)
+
+LOADM 0       // [04] Loop start: load counter from RAM[0]
+JZ    14      // [05] If counter == 0, exit loop -&gt; jump to [14]
+LOADM 1       // [06] Load running product from RAM[1]
+MULM  0       // [07] ACC = product * RAM[0] (current counter)
+STORE 1       // [08] Save updated product back to RAM[1]
+LOADM 0       // [09] Reload counter from RAM[0]
+SUB   1       // [10] Decrement counter: ACC = counter - 1
+STORE 0       // [11] Save decremented counter to RAM[0]
+LOAD  0       // [12] Set ACC = 0 (forces zero_flag = 1)
+JZ    4       // [13] Unconditional jump back to loop start [04]
+
+LOADM 1       // [14] Loop done (counter == 0): reload final 5! = 120
+HALT          // [15] Stop: ACC = 120, RAM[0] = 0, RAM[1] = 120</pre>
+        </div>
+      </div>
+
+      <!-- 2. program_demo_alu.asm -->
+      <div class="asm-tab-panel" id="asm-panel-alu">
+        <div class="asm-meta-row">
+          <div class="asm-expect-strip">
+            <span class="asm-badge info">7 instructions · [00..06]</span>
+            <span class="asm-badge">ACC = 255</span>
+            <span class="asm-badge">RAM[31] = 255</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Reaches max unsigned 8-bit value (<code>15*15 + 15 + 15 = 255</code>) &amp; tests <code>RAM[31]</code></span>
+        </div>
+        <div class="code-block" style="margin-top:0;">
+          <div class="code-head">
+            <span>program_demo_alu.asm — ALU Max-Value Demo</span>
+            <div class="code-head-actions">
+              <button class="load-sim-btn" type="button" data-load-preset="demo_alu">&#9654; Load in Simulator</button>
+              <button class="copy-btn" type="button" data-copy="asm-src-alu">Copy .asm</button>
+            </div>
+          </div>
+          <pre id="asm-src-alu">// @EXPECT acc 255
+// @EXPECT ram 31 255
+// ============================================================================
+// Program: ALU Max-Value Demo (program_demo_alu.asm)
+// Reaches the maximum unsigned 8-bit value (255 = 0xFF) using 4-bit immediate
+// ALU operations (max immediate = 15), then verifies a RAM[31] round-trip.
+// Calculation: 15 * 15 + 15 + 15 = 225 + 30 = 255.
+// ============================================================================
+
+LOAD  15      // [00] ACC = 15 (largest 4-bit ALU immediate)
+MUL   15      // [01] ACC = 15 * 15 = 225
+ADD   15      // [02] ACC = 225 + 15 = 240
+ADD   15      // [03] ACC = 240 + 15 = 255 (max unsigned 8-bit value)
+STORE 31      // [04] RAM[31] = 255 (highest 5-bit Data RAM address)
+LOADM 31      // [05] Reload RAM[31] (255) back into ACC
+HALT          // [06] Stop: ACC = 255, RAM[31] = 255</pre>
+        </div>
+      </div>
+
+      <!-- 3. program_demo_jz.asm -->
+      <div class="asm-tab-panel" id="asm-panel-jz">
+        <div class="asm-meta-row">
+          <div class="asm-expect-strip">
+            <span class="asm-badge info">14 instructions · [00..13]</span>
+            <span class="asm-badge">ACC = 120</span>
+            <span class="asm-badge">RAM[0] = 0</span>
+            <span class="asm-badge">RAM[1] = 120</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Exercises both taken (<code>Z=1</code>) and not-taken (<code>Z=0</code>) <code>JZ</code> branches</span>
+        </div>
+        <div class="code-block" style="margin-top:0;">
+          <div class="code-head">
+            <span>program_demo_jz.asm — Taken &amp; Not-Taken JZ Demo</span>
+            <div class="code-head-actions">
+              <button class="load-sim-btn" type="button" data-load-preset="demo_jz">&#9654; Load in Simulator</button>
+              <button class="copy-btn" type="button" data-copy="asm-src-jz">Copy .asm</button>
+            </div>
+          </div>
+          <pre id="asm-src-jz">// @EXPECT acc 120
+// @EXPECT ram 0 0
+// @EXPECT ram 1 120
+// ============================================================================
+// Program: JZ Branch Demo (program_demo_jz.asm)
+// Demonstrates both taken and not-taken JZ (Jump if Zero) branches.
+//   1) First JZ at [01] is TAKEN (ACC == 0), skipping [02]..[05].
+//   2) Second JZ at [07] is NOT TAKEN (ACC == 15), falling through to MUL 8.
+// Expected result: ACC = 120, RAM[0] = 0, RAM[1] = 120.
+// ============================================================================
+
+LOAD  0       // [00] ACC = 0 (sets zero_flag = 1)
+JZ    6       // [01] Taken (ACC == 0): jump to [06], skipping [02]..[05]
+LOAD  31      // [02] Skipped by taken JZ at [01]
+STORE 0       // [03] Skipped (would write 31 to RAM[0] if JZ failed)
+LOAD  9       // [04] Skipped by taken JZ at [01]
+STORE 0       // [05] Skipped (would write 9 to RAM[0] if JZ failed)
+
+LOAD  15      // [06] Jump target: load nonzero value (ACC = 15, Z = 0)
+JZ    12      // [07] Not taken (ACC != 0): fall through to [08]
+MUL   8       // [08] ACC = 15 * 8 = 120
+STORE 1       // [09] RAM[1] = 120 (save product)
+LOAD  0       // [10] Clear ACC = 0
+STORE 0       // [11] RAM[0] = 0
+LOADM 1       // [12] Reload saved result (120) from RAM[1] into ACC
+HALT          // [13] Stop: ACC = 120, RAM[0] = 0, RAM[1] = 120</pre>
+        </div>
+      </div>
+
+      <!-- 4. tests/test_mem_arith_wrap.asm -->
+      <div class="asm-tab-panel" id="asm-panel-memwrap">
+        <div class="asm-meta-row">
+          <div class="asm-expect-strip">
+            <span class="asm-badge info">19 instructions · [00..18]</span>
+            <span class="asm-badge">ACC = 44</span>
+            <span class="asm-badge">RAM[2]=15</span>
+            <span class="asm-badge">RAM[3]=25</span>
+            <span class="asm-badge">RAM[4]=150</span>
+            <span class="asm-badge">RAM[5]=255</span>
+            <span class="asm-badge">RAM[6]=44</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Tests <code>ADDM</code>/<code>SUBM</code>/<code>MULM</code>, 8-bit underflow/overflow, and symbolic label <code>DONE:</code></span>
+        </div>
+        <div class="code-block" style="margin-top:0;">
+          <div class="code-head">
+            <span>tests/test_mem_arith_wrap.asm — Memory ALU, 8-Bit Wrap &amp; Labels</span>
+            <div class="code-head-actions">
+              <button class="load-sim-btn" type="button" data-load-preset="test_mem_arith_wrap">&#9654; Load in Simulator</button>
+              <button class="copy-btn" type="button" data-copy="asm-src-memwrap">Copy .asm</button>
+            </div>
+          </div>
+          <pre id="asm-src-memwrap">// @EXPECT acc 44
+// @EXPECT ram 2 15
+// @EXPECT ram 3 25
+// @EXPECT ram 4 150
+// @EXPECT ram 5 255
+// @EXPECT ram 6 44
+// ============================================================================
+// Test: Memory-Mode Arithmetic, 8-Bit Wraparound &amp; Labels (test_mem_arith_wrap.asm)
+// Verifies:
+//   - No-space comment stripping (full-line and inline)
+//   - Memory-mode ALU operations: ADDM, SUBM, MULM
+//   - 8-bit unsigned underflow (0 - 1 = 255) and overflow (255 + 1 = 0, 150 * 2 = 44)
+//   - Symbolic label branch target (JZ DONE)
+// ============================================================================
+//comment-without-space
+LOAD  15//inline-no-space (ACC = 15; also tests inline comment without space)
+STORE 2       // [01] RAM[2] = 15
+LOAD  10      // [02] ACC = 10
+ADDM  2       // [03] Memory-mode add: ACC = 10 + RAM[2] (15) = 25
+STORE 3       // [04] RAM[3] = 25
+SUBM  2       // [05] Memory-mode sub: ACC = 25 - RAM[2] (15) = 10
+MULM  2       // [06] Memory-mode mul: ACC = 10 * RAM[2] (15) = 150
+STORE 4       // [07] RAM[4] = 150
+
+LOAD  0       // [08] ACC = 0
+SUB   1       // [09] 8-bit unsigned underflow: ACC = (0 - 1) mod 256 = 255
+STORE 5       // [10] RAM[5] = 255
+ADD   1       // [11] 8-bit unsigned overflow: ACC = (255 + 1) mod 256 = 0
+JZ    DONE    // [12] Taken (ACC == 0): jump to symbolic label DONE ([15])
+LOAD  31      // [13] Skipped by JZ DONE
+STORE 5       // [14] Skipped (would overwrite RAM[5] if JZ failed)
+
+DONE:
+LOADM 4       // [15] Reload RAM[4] (150) into ACC
+MUL   2       // [16] 8-bit mul wraparound: ACC = (150 * 2) mod 256 = 44
+STORE 6       // [17] RAM[6] = 44
+HALT          // [18] Stop: ACC = 44, RAM[2..6] = [15, 25, 150, 255, 44]</pre>
+        </div>
+      </div>
+
+      <!-- 5. tests/test_pc_wrap.asm -->
+      <div class="asm-tab-panel" id="asm-panel-pcwrap">
+        <div class="asm-meta-row">
+          <div class="asm-expect-strip">
+            <span class="asm-badge info">32 instructions · [00..31]</span>
+            <span class="asm-badge">ACC = 7</span>
+            <span class="asm-badge">RAM[10] = 7</span>
+          </div>
+          <span style="font-size:12.5px;color:var(--text-muted);">Jumps to <code>[30]</code>, executes <code>[31]</code>, and verifies 5-bit PC wraps <code>31 → 0</code></span>
+        </div>
+        <div class="code-block" style="margin-top:0;">
+          <div class="code-head">
+            <span>tests/test_pc_wrap.asm — 5-Bit Program Counter Wraparound</span>
+            <div class="code-head-actions">
+              <button class="load-sim-btn" type="button" data-load-preset="test_pc_wrap">&#9654; Load in Simulator</button>
+              <button class="copy-btn" type="button" data-copy="asm-src-pcwrap">Copy .asm</button>
+            </div>
+          </div>
+          <pre id="asm-src-pcwrap">// @EXPECT acc 7
+// @EXPECT ram 10 7
+// ============================================================================
+// Test: 5-Bit Program Counter Wraparound (test_pc_wrap.asm)
+// Verifies end-to-end PC wraparound from address 31 back to address 0:
+//   1) At [00], ACC = 0 after reset, so JZ 30 jumps to the top of ROM ([30]).
+//   2) [30] loads ACC = 7; [31] stores 7 to RAM[10] and increments PC (31 -&gt; 0).
+//   3) Back at [00], ACC = 7 (nonzero), so JZ 30 is NOT taken -&gt; falls through.
+//   4) [01] HALT stops the CPU with ACC = 7 and RAM[10] = 7.
+// ============================================================================
+
+JZ    30      // [00] Pass 1 (ACC==0): jump to [30]. Pass 2 (ACC==7): fall through
+HALT          // [01] Pass 2 stop point after PC wraps 31 -&gt; 0 (ACC = 7, RAM[10] = 7)
+HALT          // [02] ROM padding (addresses [02]..[29])
+HALT          // [03] ROM padding
+HALT          // [04] ROM padding
+HALT          // [05] ROM padding
+HALT          // [06] ROM padding
+HALT          // [07] ROM padding
+HALT          // [08] ROM padding
+HALT          // [09] ROM padding
+HALT          // [10] ROM padding
+HALT          // [11] ROM padding
+HALT          // [12] ROM padding
+HALT          // [13] ROM padding
+HALT          // [14] ROM padding
+HALT          // [15] ROM padding
+HALT          // [16] ROM padding
+HALT          // [17] ROM padding
+HALT          // [18] ROM padding
+HALT          // [19] ROM padding
+HALT          // [20] ROM padding
+HALT          // [21] ROM padding
+HALT          // [22] ROM padding
+HALT          // [23] ROM padding
+HALT          // [24] ROM padding
+HALT          // [25] ROM padding
+HALT          // [26] ROM padding
+HALT          // [27] ROM padding
+HALT          // [28] ROM padding
+HALT          // [29] ROM padding
+LOAD  7       // [30] Top of ROM: ACC = 7 (nonzero, clears zero_flag)
+STORE 10      // [31] RAM[10] = 7; pc_en increments 5-bit PC: 31 + 1 -&gt; wraps to [00]</pre>
+        </div>
+      </div>
+    </div>
 
     <div class="card-grid-2">
       <div class="card">
         <h3 style="font-size:15.5px;margin-bottom:10px;">ModelSim Step-by-Step Workflow</h3>
         <ol style="padding-left:20px;font-size:13.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:8px;">
-          <li><strong>Place <code>program.asm</code> in your project folder:</strong> Save it in the exact same directory as your <code>.mpf</code> project file (keep strictly <code>MNEMONIC OPERAND</code> per line, no inline <code>//</code> comments).</li>
+          <li><strong>Select any <code>.asm</code> file in your project folder:</strong> Both <code>tb_cpu_8b.v</code> and <code>tools/assemble.py</code> support <code>//</code> comments, symbolic labels (e.g. <code>DONE:</code>), and <code>// @EXPECT</code> self-checks. Pass a specific file via <code>+PROGRAM=program_demo_alu.asm</code>.</li>
           <li><strong>Include the <code>#1;</code> race fix in <code>tb_cpu_8b.v</code>:</strong> Ensures <code>prog_rom</code>'s <code>t = 0</code> HALT initialization finishes before <code>load_assembly_file</code> writes your program into <code>dut.u_rom.rom</code>.</li>
-          <li><strong>Compile once:</strong> Add all 8 <code>.v</code> files and click <em>Compile &rarr; Compile All</em> (0 errors).</li>
+          <li><strong>Compile once or run regression:</strong> Run <code>.\run_tests.ps1</code> to assemble <code>program.mem</code>, compile all RTL/testbenches, and execute all unit, CPU, and FPGA tests automatically.</li>
           <li><strong>Simulate &amp; inspect waveforms:</strong> Start simulation on <code>work.tb_cpu_8b</code>, add <code>clk</code>, <code>rst</code>, <code>state_out</code>, <code>pc_out</code>, <code>acc_out</code>, <code>dut/mem_mode</code>, <code>dut/pc_load</code>, <code>dut/ram_ew</code>, and <code>dut/u_ram/mem[0:1]</code> to Wave (<code>Ctrl+W</code>), then click <strong>Run -All</strong>.</li>
           <li><strong>Fast iteration loop:</strong> Edit <code>program.asm</code> &rarr; Save (<code>Ctrl+S</code>) &rarr; in ModelSim click <strong>Simulate &rarr; Restart</strong> &rarr; <strong>Run -All</strong>. No Verilog recompilation needed!</li>
         </ol>
       </div>
 
       <div class="card">
-        <h3 style="font-size:15.5px;margin-bottom:10px;">Ready-to-Test <code>program.asm</code> Samples</h3>
+        <h3 style="font-size:15.5px;margin-bottom:10px;">Quick CLI &amp; Assembler Commands</h3>
         <div class="code-block" style="margin-top:0;">
-          <div class="code-head"><span>Dynamic Factorial: 5! = 120 (16 lines)</span><button class="copy-btn" data-copy="asm-fact">Copy .asm</button></div>
-          <pre id="asm-fact">LOAD 1
-STORE 1
-LOAD 5
-STORE 0
-LOADM 0
-JZ 14
-LOADM 1
-MULM 0
-STORE 1
-LOADM 0
-SUB 1
-STORE 0
-LOAD 0
-JZ 4
-LOADM 1
-HALT</pre>
+          <div class="code-head"><span>Assemble any .asm into 32-byte ROM (.mem)</span><button class="copy-btn" type="button" data-copy="cmd-asm">Copy</button></div>
+          <pre id="cmd-asm">python tools/assemble.py program.asm -o program.mem
+python tools/assemble.py program_demo_alu.asm -o program.mem
+python tools/assemble.py program_demo_jz.asm -o program.mem</pre>
         </div>
         <div class="code-block">
-          <div class="code-head"><span>Mixed IMM + MEM Math = 52 (9 lines)</span><button class="copy-btn" data-copy="asm-mix">Copy .asm</button></div>
-          <pre id="asm-mix">LOAD 10
-STORE 0
-LOAD 4
-STORE 1
-LOAD 5
-ADDM 0
-SUB 2
-MULM 1
-HALT</pre>
+          <div class="code-head"><span>Run Full Regression Suite (ModelSim)</span><button class="copy-btn" type="button" data-copy="cmd-reg">Copy</button></div>
+          <pre id="cmd-reg">.\run_tests.ps1
+
+# Or run a single assembly testbench program:
+vsim -c work.tb_cpu_8b +PROGRAM=tests/test_mem_arith_wrap.asm -do "run -all; quit -f"
+vsim -c work.tb_cpu_8b +PROGRAM=tests/test_pc_wrap.asm -do "run -all; quit -f"</pre>
         </div>
       </div>
     </div>
@@ -2079,7 +2411,7 @@ function decodeByte(byteVal) {
   else if (opcode === 3) { name = memMode ? 'MULM' : 'MUL'; arg = imm4; }
   else if (opcode === 4) { name = 'LOADM'; arg = imm; }
   else if (opcode === 5) { name = 'STORE'; arg = imm; }
-  else if (opcode === 6) { name = 'JZ'; arg = imm4; }
+  else if (opcode === 6) { name = 'JZ'; arg = imm; }
   else { name = 'HALT'; arg = 0; }
 
   return { b, opcode, imm, mode, imm4, isAluOp, memMode, name, arg };
@@ -2090,22 +2422,102 @@ function decodeByte(byteVal) {
 // ============================================================================
 const PRESETS = {
   factorial: [
-    ['LOAD', 1, 'result = 1'],
-    ['STORE', 1, 'RAM[1] = 1'],
-    ['LOAD', 5, 'n = 5 (try 0..5)'],
-    ['STORE', 0, 'RAM[0] (counter) = 5'],
-    ['LOADM', 0, 'Load counter'],
-    ['JZ', 14, 'If counter==0 → line 14'],
-    ['LOADM', 1, 'Load result'],
-    ['MULM', 0, 'result *= RAM[0]'],
-    ['STORE', 1, 'Save result'],
-    ['LOADM', 0, 'Load counter'],
-    ['SUB', 1, 'counter = counter - 1'],
-    ['STORE', 0, 'Save counter'],
-    ['LOAD', 0, 'Force ACC=0 (Z=1)'],
-    ['JZ', 4, 'Jump back to line 4'],
-    ['LOADM', 1, 'Load final 5! (120)'],
-    ['HALT', 0, 'Done! ACC = 120']
+    ['LOAD', 1, 'ACC = 1 (initial product)'],
+    ['STORE', 1, 'RAM[1] = 1 (running product)'],
+    ['LOAD', 5, 'ACC = 5 (factorial input N = 5)'],
+    ['STORE', 0, 'RAM[0] = 5 (loop counter)'],
+    ['LOADM', 0, 'Loop start: load counter from RAM[0]'],
+    ['JZ', 14, 'If counter == 0, exit loop -> [14]'],
+    ['LOADM', 1, 'Load running product from RAM[1]'],
+    ['MULM', 0, 'ACC = product * RAM[0] (counter)'],
+    ['STORE', 1, 'Save updated product to RAM[1]'],
+    ['LOADM', 0, 'Reload counter from RAM[0]'],
+    ['SUB', 1, 'Decrement counter: counter - 1'],
+    ['STORE', 0, 'Save decremented counter to RAM[0]'],
+    ['LOAD', 0, 'Set ACC = 0 (forces zero_flag = 1)'],
+    ['JZ', 4, 'Unconditional jump to loop start [04]'],
+    ['LOADM', 1, 'Loop done: reload final 5! = 120'],
+    ['HALT', 0, 'Stop: ACC=120, RAM[0]=0, RAM[1]=120']
+  ],
+  demo_alu: [
+    ['LOAD', 15, 'ACC = 15 (max 4-bit ALU immediate)'],
+    ['MUL', 15, 'ACC = 15 * 15 = 225'],
+    ['ADD', 15, 'ACC = 225 + 15 = 240'],
+    ['ADD', 15, 'ACC = 240 + 15 = 255 (0xFF)'],
+    ['STORE', 31, 'RAM[31] = 255 (highest RAM addr)'],
+    ['LOADM', 31, 'Reload RAM[31] (255) into ACC'],
+    ['HALT', 0, 'Stop: ACC = 255, RAM[31] = 255']
+  ],
+  demo_jz: [
+    ['LOAD', 0, 'ACC = 0 (sets zero_flag = 1)'],
+    ['JZ', 6, 'Taken (ACC==0): jump to [06]'],
+    ['LOAD', 31, 'Skipped by taken JZ at [01]'],
+    ['STORE', 0, 'Skipped (would clobber RAM[0])'],
+    ['LOAD', 9, 'Skipped by taken JZ at [01]'],
+    ['STORE', 0, 'Skipped (would clobber RAM[0])'],
+    ['LOAD', 15, 'Jump target: ACC = 15 (Z = 0)'],
+    ['JZ', 12, 'Not taken (ACC!=0): fall through'],
+    ['MUL', 8, 'ACC = 15 * 8 = 120'],
+    ['STORE', 1, 'RAM[1] = 120 (save product)'],
+    ['LOAD', 0, 'Clear ACC = 0'],
+    ['STORE', 0, 'RAM[0] = 0'],
+    ['LOADM', 1, 'Reload saved result (120)'],
+    ['HALT', 0, 'Stop: ACC=120, RAM[0]=0, RAM[1]=120']
+  ],
+  test_mem_arith_wrap: [
+    ['LOAD', 15, 'ACC = 15 (inline-no-space test)'],
+    ['STORE', 2, 'RAM[2] = 15'],
+    ['LOAD', 10, 'ACC = 10'],
+    ['ADDM', 2, 'ACC = 10 + RAM[2] (15) = 25'],
+    ['STORE', 3, 'RAM[3] = 25'],
+    ['SUBM', 2, 'ACC = 25 - RAM[2] (15) = 10'],
+    ['MULM', 2, 'ACC = 10 * RAM[2] (15) = 150'],
+    ['STORE', 4, 'RAM[4] = 150'],
+    ['LOAD', 0, 'ACC = 0'],
+    ['SUB', 1, '8-bit underflow: 0 - 1 = 255'],
+    ['STORE', 5, 'RAM[5] = 255'],
+    ['ADD', 1, '8-bit overflow: 255 + 1 = 0'],
+    ['JZ', 15, 'Taken (ACC==0): jump to DONE [15]'],
+    ['LOAD', 31, 'Skipped by JZ DONE'],
+    ['STORE', 5, 'Skipped (would clobber RAM[5])'],
+    ['LOADM', 4, 'DONE: reload RAM[4] (150)'],
+    ['MUL', 2, '8-bit mul wrap: (150*2) mod 256 = 44'],
+    ['STORE', 6, 'RAM[6] = 44'],
+    ['HALT', 0, 'Stop: ACC=44, RAM[2..6]=[15,25,150,255,44]']
+  ],
+  test_pc_wrap: [
+    ['JZ', 30, 'Pass 1 (Z=1)->[30]; Pass 2 (Z=0)->[01]'],
+    ['HALT', 0, 'Pass 2 stop after wrap 31->0 (ACC=7)'],
+    ['HALT', 0, 'ROM padding [02]'],
+    ['HALT', 0, 'ROM padding [03]'],
+    ['HALT', 0, 'ROM padding [04]'],
+    ['HALT', 0, 'ROM padding [05]'],
+    ['HALT', 0, 'ROM padding [06]'],
+    ['HALT', 0, 'ROM padding [07]'],
+    ['HALT', 0, 'ROM padding [08]'],
+    ['HALT', 0, 'ROM padding [09]'],
+    ['HALT', 0, 'ROM padding [10]'],
+    ['HALT', 0, 'ROM padding [11]'],
+    ['HALT', 0, 'ROM padding [12]'],
+    ['HALT', 0, 'ROM padding [13]'],
+    ['HALT', 0, 'ROM padding [14]'],
+    ['HALT', 0, 'ROM padding [15]'],
+    ['HALT', 0, 'ROM padding [16]'],
+    ['HALT', 0, 'ROM padding [17]'],
+    ['HALT', 0, 'ROM padding [18]'],
+    ['HALT', 0, 'ROM padding [19]'],
+    ['HALT', 0, 'ROM padding [20]'],
+    ['HALT', 0, 'ROM padding [21]'],
+    ['HALT', 0, 'ROM padding [22]'],
+    ['HALT', 0, 'ROM padding [23]'],
+    ['HALT', 0, 'ROM padding [24]'],
+    ['HALT', 0, 'ROM padding [25]'],
+    ['HALT', 0, 'ROM padding [26]'],
+    ['HALT', 0, 'ROM padding [27]'],
+    ['HALT', 0, 'ROM padding [28]'],
+    ['HALT', 0, 'ROM padding [29]'],
+    ['LOAD', 7, 'Top of ROM: ACC = 7 (clears Z)'],
+    ['STORE', 10, 'RAM[10]=7; 5-bit PC wraps 31 -> 0']
   ],
   mixed_math: [
     ['LOAD', 10, 'ACC = 10'],
@@ -2151,7 +2563,7 @@ const PRESETS = {
 // ============================================================================
 // 3. CYCLE-ACCURATE SIMULATOR (Exact Match to cpu_8b.v RTL)
 // ============================================================================
-let rom = new Array(16);
+let rom = new Array(32);
 let ram = new Uint8Array(32);
 let pc = 0;
 let acc = 0;
@@ -2164,7 +2576,7 @@ let waveHistory = [];
 function loadPreset(key) {
   const list = PRESETS[key];
   rom = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 32; i++) {
     if (i < list.length) {
       rom.push({ byte: encodeInstr(list[i][0], list[i][1]), note: list[i][2] || '' });
     } else {
@@ -2213,7 +2625,7 @@ function evalComb() {
 
   const zero_flag = (acc === 0) ? 1 : 0;
   const acc_next = (d.opcode === 4) ? ram_data_out : alu_y;
-  const target_addr = d.imm4;
+  const target_addr = d.imm;
 
   let acc_en = 0, pc_en = 0, pc_load = 0, ram_ew = 0, next_state = 0;
   if (state === 0) {
@@ -2252,7 +2664,7 @@ function stepClock() {
 
   if (c.acc_en) acc = c.acc_next;
   if (c.pc_load) pc = c.target_addr;
-  else if (c.pc_en) pc = (pc + 1) & 0x0F;
+  else if (c.pc_en) pc = (pc + 1) & 0x1F;
 
   state = c.next_state;
   cycle++;
@@ -2306,7 +2718,7 @@ function renderAll() {
   document.getElementById('lblInstrHex').textContent = `instr = ${hex(c.b, 2)} (${bin(c.opcode,3)}_${bin(c.mode,1)}_${bin(c.imm4,4)})`;
 
   document.getElementById('valPc').textContent = pc;
-  document.getElementById('binPc').textContent = `4'b${bin(pc, 4)}`;
+  document.getElementById('binPc').textContent = `5'b${bin(pc, 5)}`;
   document.getElementById('valAcc').textContent = acc;
   document.getElementById('binAcc').textContent = `8'b${bin(acc, 8)}`;
   document.getElementById('valZero').textContent = c.zero_flag;
@@ -2399,10 +2811,10 @@ function renderAll() {
     narr.innerHTML = `<strong>Cycle ${cycle} — S_FETCH (${c.name}${c.opcode===7?'':' '+c.arg}):</strong> ${modeNote} Next clock edge enters <code>${c.opcode===7?'S_HALT':'S_EXEC'}</code>.`;
   } else {
     let detail = '';
-    if (isStore) detail = `<code>ram_ew=1</code> writes <code>ACC (${acc})</code> into <code>RAM[${c.ram_addr}]</code> and <code>pc_en=1</code> advances PC to <code>${(pc+1)&15}</code>.`;
+    if (isStore) detail = `<code>ram_ew=1</code> writes <code>ACC (${acc})</code> into <code>RAM[${c.ram_addr}]</code> and <code>pc_en=1</code> advances PC to <code>${(pc+1)&31}</code>.`;
     else if (isJz) detail = c.zero_flag
       ? `<code>zero_flag=1</code>! <code>pc_load=1</code> jumps PC to <code>target_addr = ${c.target_addr}</code>.`
-      : `<code>zero_flag=0</code> (ACC=${acc}), jump skipped; <code>pc_en=1</code> advances PC to <code>${(pc+1)&15}</code>.`;
+      : `<code>zero_flag=0</code> (ACC=${acc}), jump skipped; <code>pc_en=1</code> advances PC to <code>${(pc+1)&31}</code>.`;
     else if (isLoadM) detail = `MUX2 selects <code>ram_data_out (${c.ram_data_out})</code> from <code>RAM[${c.ram_addr}]</code>; <code>acc_en=1</code> latches it into <code>ACC</code>.`;
     else if (c.memMode) detail = `<code>mem_mode=1</code> feeds <code>RAM[${c.ram_addr}] (${c.ram_data_out})</code> into ALU: <code>${c.alu_a} ${opSyms[c.opcode]} ${c.alu_b} = ${c.alu_y}</code>. <code>acc_en=1</code> latches result back into <code>ACC</code>!`;
     else detail = `ALU computes <code>${c.alu_a} ${opSyms[c.opcode]} ${c.alu_b} = ${c.alu_y}</code>; <code>acc_en=1</code> latches into <code>ACC</code> and <code>pc_en=1</code> advances PC.`;
@@ -2530,12 +2942,12 @@ function drawWaveform() {
 // ============================================================================
 const MOD_INFO = {
   pc: {
-    title: 'program_counter_4b (u_pc)',
-    body: '4-bit register holding active ROM address (0–15). Priority on posedge clk: rst -> 0, else if pc_load -> target_addr (imm[3:0]), else if pc_en -> pc + 1, else hold.'
+    title: 'program_counter_5b (u_pc)',
+    body: '5-bit register holding active ROM address (0–31). Priority on posedge clk: rst -> 0, else if pc_load -> target_addr (imm[4:0]), else if pc_en -> (pc + 1) mod 32, else hold.'
   },
   rom: {
     title: 'prog_rom (u_rom)',
-    body: '16×8-bit instruction memory pre-filled with HALT. In ModelSim, tb_cpu_8b injects assembled instructions from program.asm into dut.u_rom.rom[0:15].'
+    body: '32×8-bit instruction memory pre-filled with HALT. In ModelSim, tb_cpu_8b injects assembled instructions from any .asm file into dut.u_rom.rom[0:31].'
   },
   fsm: {
     title: 'finite_state_machine (u_fsm)',
@@ -2585,14 +2997,15 @@ document.querySelectorAll('.hw-block').forEach(blk => {
 // ============================================================================
 function romToAsmText() {
   let lastNonHalt = 0;
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 32; i++) {
     if (decodeByte(rom[i].byte).opcode !== 7) lastNonHalt = i;
   }
-  const endIdx = Math.min(15, lastNonHalt + 1);
+  const endIdx = Math.min(31, lastNonHalt + 1);
   const lines = [];
   for (let i = 0; i <= endIdx; i++) {
     const d = decodeByte(rom[i].byte);
-    lines.push(d.opcode === 7 ? 'HALT' : `${d.name} ${d.arg}`);
+    const instr = d.opcode === 7 ? 'HALT' : `${d.name} ${d.arg}`;
+    lines.push(rom[i].note ? `${instr.padEnd(10)} // ${rom[i].note}` : instr);
   }
   return lines.join('\n');
 }
@@ -2609,22 +3022,56 @@ document.getElementById('btnCloseRom').addEventListener('click', () => {
   document.getElementById('romEditor').classList.remove('open');
 });
 document.getElementById('btnApplyAsm').addEventListener('click', () => {
-  const raw = document.getElementById('asmTextarea').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const lines = document.getElementById('asmTextarea').value.split(/\r?\n/);
   const errEl = document.getElementById('asmErr');
-  if (raw.length > 16) {
-    errEl.textContent = `Error: ${raw.length} lines provided, but 4-bit PC supports at most 16 instructions (lines 0–15).`;
-    return;
-  }
-  const nextRom = [];
-  for (let i = 0; i < 16; i++) {
-    if (i < raw.length) {
-      const parts = raw[i].split(/\s+/);
-      const b = encodeInstr(parts[0], parts[1]);
-      if (b === null) {
-        errEl.textContent = `Error on line ${i}: Unknown instruction "${parts[0]}".`;
+  const labels = {};
+  const parsed = [];
+  let addr = 0;
+
+  // Pass 1: strip // comments, collect labels and instruction tokens
+  for (let idx = 0; idx < lines.length; idx++) {
+    const rawLine = lines[idx];
+    const cmtIdx = rawLine.indexOf('//');
+    const codePart = (cmtIdx === -1 ? rawLine : rawLine.slice(0, cmtIdx)).trim();
+    const notePart = cmtIdx === -1 ? '' : rawLine.slice(cmtIdx + 2).trim();
+    if (!codePart) continue;
+
+    let parts = codePart.split(/\s+/);
+    if (parts[0].endsWith(':')) {
+      const lbl = parts[0].slice(0, -1);
+      if (!lbl) {
+        errEl.textContent = `Error on line ${idx + 1}: Empty label.`;
         return;
       }
-      nextRom.push({ byte: b, note: 'Custom' });
+      labels[lbl] = addr;
+      parts = parts.slice(1);
+      if (parts.length === 0) continue;
+    }
+
+    if (addr >= 32) {
+      errEl.textContent = `Error on line ${idx + 1}: Program exceeds 32 instructions (5-bit PC supports addresses 0–31).`;
+      return;
+    }
+    parsed.push({ lineNo: idx + 1, parts, note: notePart || 'Custom' });
+    addr++;
+  }
+
+  // Pass 2: resolve labels and encode bytes
+  const nextRom = [];
+  for (let i = 0; i < 32; i++) {
+    if (i < parsed.length) {
+      const { lineNo, parts, note } = parsed[i];
+      const mnem = parts[0].toUpperCase();
+      let opArg = parts[1];
+      if (mnem === 'JZ' && opArg && Object.prototype.hasOwnProperty.call(labels, opArg)) {
+        opArg = String(labels[opArg]);
+      }
+      const b = encodeInstr(mnem, opArg);
+      if (b === null) {
+        errEl.textContent = `Error on line ${lineNo}: Unknown instruction "${parts[0]}".`;
+        return;
+      }
+      nextRom.push({ byte: b, note });
     } else {
       nextRom.push({ byte: 0xE0, note: '' });
     }
@@ -2808,6 +3255,25 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
+document.querySelectorAll('.asm-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.asm-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.asm-tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.asmTab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.load-sim-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const presetKey = btn.dataset.loadPreset;
+    const sel = document.getElementById('presetSelect');
+    sel.value = presetKey;
+    loadPreset(presetKey);
+    document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 document.querySelectorAll('.copy-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const text = document.getElementById(btn.dataset.copy).textContent;
@@ -2825,6 +3291,20 @@ document.querySelectorAll('pre[id^="code-"]').forEach(pre => {
   code = code.replace(/\b(module|endmodule|input|output|wire|reg|integer|localparam|assign|always|initial|task|endtask|while|for|begin|end|if|else|case|endcase|default|posedge)\b/g, '<span class="kw">$1</span>');
   code = code.replace(/\b(\d+'[bdh][0-9a-fA-F_]+)\b/g, '<span class="num">$1</span>');
   pre.innerHTML = code;
+});
+
+document.querySelectorAll('pre[id^="asm-src-"]').forEach(pre => {
+  const highlighted = pre.innerHTML.split('\n').map(line => {
+    const cmtIdx = line.indexOf('//');
+    let codePart = cmtIdx === -1 ? line : line.slice(0, cmtIdx);
+    const cmtPart = cmtIdx === -1 ? '' : `<span class="cmt">${line.slice(cmtIdx)}</span>`;
+    codePart = codePart
+      .replace(/^(\s*[A-Za-z_][A-Za-z0-9_]*:)/, '<span class="lbl">$1</span>')
+      .replace(/\b(LOADM|LOAD|ADDM|ADD|SUBM|SUB|MULM|MUL|STORE|JZ|HALT)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+    return codePart + cmtPart;
+  }).join('\n');
+  pre.innerHTML = highlighted;
 });
 
 document.getElementById('themeToggle').addEventListener('click', () => {
