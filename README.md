@@ -1,6 +1,6 @@
 # 8-Bit CPU
 
-> **Note:** The core Verilog RTL and ModelSim simulation were built with AI assistance. The `fpga/` (Vivado / PYNQ-Z2 / VIO) wrapper is an AI-generated draft and has **not** been tested on physical FPGA hardware.
+> **Note:** The core Verilog RTL and ModelSim simulation were built with AI assistance. The AI-generated FPGA draft (Vivado / PYNQ-Z2 / VIO) has been moved to the [`fpga-draft`](https://github.com/SeifHekal/8-Bit-CPU/tree/fpga-draft) branch and has **not** been tested on physical FPGA hardware.
 
 A small Verilog CPU with an 8-bit datapath, a 5-bit program counter, and 32-word
 program and data memories. The ModelSim testbench loads assembly from
